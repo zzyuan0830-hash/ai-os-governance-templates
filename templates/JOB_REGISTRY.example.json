@@ -1,0 +1,18 @@
+{
+  "_comment": "Template for scripts/ai_watchdog.py. Register only jobs confirmed to exist; never guess.",
+  "jobs": [
+    {
+      "job_id": "example-daily-job",
+      "project": "<project-id>",
+      "runtime": "<claude|cursor|grok|codex>",
+      "every_minutes": 1440,
+      "grace_minutes": 120,
+      "max_consecutive_failures": 2,
+      "max_human_wait_minutes": null,
+      "registered_at": "2026-11-06T00:00:00Z",
+      "status": "paused",
+      "owner": "项目负责人",
+      "notes": "status=paused until the job is confirmed running; switch to active to start monitoring"
+    }
+  ]
+}

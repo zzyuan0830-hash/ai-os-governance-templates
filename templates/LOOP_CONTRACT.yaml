@@ -1,0 +1,111 @@
+schema_version: ai-os-loop-contract/v1
+contract_id: "<contract-id>"
+status: DRAFT
+
+identity:
+  project_id: "<project-id>"
+  task_id: "<task-id>"
+  run_id: "<run-id>"
+  initial_attempt_id: "<attempt-id>"
+
+loop:
+  type: goal_based
+  trigger: human_authorized_task
+  objective: "<bounded objective>"
+  pass_condition:
+    - "<deterministic condition>"
+  stop_condition:
+    - pass_condition_met
+    - budget_exhausted
+    - authority_or_source_blocked
+  provider_primitive: optional
+
+sources:
+  authoritative:
+    - id: "<source-id>"
+      version_or_hash: "<version-or-hash>"
+      precedence: 1
+  external_reference:
+    - "<optional evidence URL or NOT_APPLICABLE>"
+baseline:
+  repository: "<absolute repository or worktree path>"
+  branch: "<branch>"
+  revision: "<commit-or-approved-snapshot>"
+  owned_dirty_state: []
+  protected_paths: []
+
+scope:
+  readable_paths: []
+  writable_paths: []
+  prohibited:
+    - commit
+    - merge
+    - rebase
+    - push
+    - deploy
+    - production_mutation
+    - credential_or_permission_change
+
+resource_bounds:
+  max_attempts: 3
+  max_repair_rounds: 2
+  max_elapsed_minutes: "<set-required>"
+  max_parallel_writers: 1
+  token_or_cost_limit: UNAVAILABLE
+
+verification:
+  commands: []
+  real_behavior_checks: []
+  required_evidence: []
+checkpoint:
+  before_state: "<revision-or-approved-snapshot>"
+  persistence:
+    - CURRENT_STATE
+    - HANDOFF
+    - attempt_evidence
+  rollback: "<reversible rollback method>"
+
+routing:
+  implementer_role: "<resolved role>"
+  repair_owner: original_implementer
+  review:
+    required: false
+    activation: explicit_owner_or_Project_Task_requirement
+    selection: capability_first
+    preferred_role: "<task-authorized reviewer role>"
+    runtime: task_authorized
+    mode: read_only
+    explicit_claude_profile:
+      preferred_role: independent-reviewer
+      runtime: claude
+      fallback: prohibited
+    verdicts:
+      - PASS
+      - CONDITIONAL PASS
+      - FAIL
+  human_gate:
+    required: "<true only when action or policy triggers>"
+    owner: 项目负责人
+    entry_condition: self_verification_pass_and_any_required_review_pass
+  completion:
+    entry_condition: self_verification_pass_and_any_required_review_pass_and_no_pending_human_gate
+
+failure_path:
+  escalation_owner: "<role-or-owner>"
+  repeated_failure_threshold: 2
+  third_same_interpretation: fresh_session_with_corrected_packet
+  uncertain_non_idempotent_result: STOP
+  budget_exhausted: BLOCKED
+  specification_defect: SPEC_DEFECT
+
+report:
+  required:
+    - actual_final_revision_or_snapshot
+    - changed_paths
+    - attempt_history
+    - validation_results
+    - frozen_review_scope_if_required
+    - reviewer_verdict_if_required
+    - unresolved_issues
+    - next_action
+    - risks

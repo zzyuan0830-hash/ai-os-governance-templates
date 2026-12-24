@@ -1,0 +1,15 @@
+[tui]
+status_line = [
+  "model-with-reasoning",
+  "context-remaining",
+  "used-tokens",
+  "five-hour-limit",
+  "weekly-limit",
+  "git-branch",
+  "task-progress",
+]
+status_line_use_colors = true
+
+[agents]
+max_depth = 1
+max_threads = 4
