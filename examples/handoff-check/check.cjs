@@ -41,7 +41,7 @@ function validate(s) {
   valid(states.includes(s.checks.rollup) && states.includes(s.checks.actions))
 }
 
-// Deliberately narrow Markdown profile. Ignore fenced examples and HTML comments.
+// Deliberately narrow Markdown profile. Ignore code blocks and HTML comments.
 function sections(text) {
   valid(typeof text === 'string')
   const rows = []
@@ -53,6 +53,8 @@ function sections(text) {
       continue
     }
     if (marker) { fence = marker[1]; continue }
+    // A tab after up to three spaces reaches the fourth Markdown column.
+    if (/^(?: {4}| {0,3}\t)/.test(line)) continue
     const title = /^##\s+(.+)$/.exec(line)
     if (title) rows.push({ label: title[1].trim(), filled: false })
     else if (rows.length && line.trim() && !/^\s*(?:#|>|[-*]\s*$)/.test(line)) rows.at(-1).filled = true

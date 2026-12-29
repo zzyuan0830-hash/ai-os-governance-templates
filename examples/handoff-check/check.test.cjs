@@ -61,6 +61,24 @@ test('CRLF, duplicates, ordering, quotes and fenced examples', () => {
   assert.equal(sections(card.replace(/## Risks[\s\S]*/, '## Risks\n> text')).complete, false)
 })
 
+test('indented code cannot fill a handoff even when its digest matches', () => {
+  const headings = card.match(/^## .+$/gm)
+  for (const indent of ['    ', '\t', ' \t', '   \t', '     ']) {
+    const text = headings.map(title => title + '\n\n' + indent + 'example code only').join('\n\n')
+    const result = inspect(text, { ...fresh, handoffSha256: digest(text) }, t)
+    assert.equal(result.next, 'complete_handoff')
+    assert.deepEqual(result.missing, headings.map(title => title.slice(3)))
+  }
+})
+
+test('ordinary prose after indented code still fills the section', () => {
+  const risks = card.replace(/## Risks[\s\S]*/, '## Risks\n\n    sample\n\tmore code\n')
+  assert.deepEqual(sections(risks).missing, ['Risks'])
+  for (const indent of ['', ' ', '  ', '   ']) {
+    assert.equal(sections(risks + '\n' + indent + 'Awaiting review.').complete, true)
+  }
+})
+
 test('freshness guard also applies to historical merge claims', () => {
   for (const time of [t - 300001, t + 86400000]) {
     const result = review({ remote: { ...fresh.remote, state: 'merged' } }, time)
