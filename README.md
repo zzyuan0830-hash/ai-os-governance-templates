@@ -6,6 +6,17 @@
 
 这些文件是通用化后的版本：个人称呼已改为“项目负责人”，内部项目名、内部决策编号和内部状态记录已删除。文中提到的 `governance/`、`AGENTS.md` 等路径是示例布局，请按你自己的仓库结构调整。
 
+## Try the handoff example · 运行交接示例
+
+[Handoff Check](examples/handoff-check/README.md) uses a fictional bilingual website change to show when a task needs another test, workflow approval, or human review. It runs offline with Node.js and reads only the example files.
+
+下载仓库后，双击 [离线演示](examples/handoff-check/index.html) 可切换五种情形。例如，两份同号 PR 指向不同仓库时，应先核对项目归属。也可以在仓库根目录运行下面的命令，无需安装依赖或登录账号。
+
+```sh
+node examples/handoff-check/demo.cjs
+node --test examples/handoff-check/check.test.cjs
+```
+
 ## 目录
 
 ### templates/ 模板
@@ -41,7 +52,7 @@
 1. 先选模板：新项目从 `templates/PROJECT.md` 和 `templates/PROJECT_AGENTS.md` 开始。
 2. 交接统一用 `templates/HANDOFF_TEMPLATE.md` 的八段格式。
 3. 对外发送、发布、付费、权限变更等动作，保留人工逐次确认。
-4. 这些文件是规则文本，不包含可执行服务；是否适合你的工具链需要自行验证。
+4. 模板和协议提供文字约定。`examples/handoff-check/` 中的脚本只比较交接材料，不会启动服务、指挥助手或操作 PR。
 
 ## License
 

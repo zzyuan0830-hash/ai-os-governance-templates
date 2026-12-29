@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "at": "2026-01-12T08:15:00.000Z",
+  "target": {
+    "repo": "example/paper-garden",
+    "pr": 7,
+    "branch": "fix/keep-swatch",
+    "head": "1111111111111111111111111111111111111111",
+    "headRepo": "example/paper-garden"
+  },
+  "remote": {
+    "repo": "example/paper-garden",
+    "pr": 7,
+    "branch": "fix/keep-swatch",
+    "head": "1111111111111111111111111111111111111111",
+    "state": "open",
+    "headRepo": "example/paper-garden"
+  },
+  "tree": "clean",
+  "worker": "done",
+  "validation": {
+    "head": "1111111111111111111111111111111111111111",
+    "outcome": "passed"
+  },
+  "checks": {
+    "rollup": "passed",
+    "actions": "action_required"
+  },
+  "handoffSha256": "ecd51cca4cc83a60a818c5881a3a071334497a4e610de261e8fe3d27a5a6e434"
+}
